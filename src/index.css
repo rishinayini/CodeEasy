@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Toggle dark mode with a `dark` class on <html> (set by ThemeContext). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens from the Figma "CodeEasy palette". */
+:root {
+  --page: #ffffff;
+  --surface: #f6f4f8;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --text-muted: #737373;
+  --text-placeholder: #858585;
+  --border: #d5d5d5;
+  --action-bg: #111111;
+  --action-fg: #ffffff;
+  --accent-purple: #7950a3;
+  --accent-yellow: #80641c;
+  --accent-blue: #46649a;
+  --accent-green: #54864e;
+  --danger: #b42318;
+  --switch-track: #e7e3ec;
+}
+
+.dark {
+  --page: #111014;
+  --surface: #1c1a21;
+  --text-primary: #f2f2f2;
+  --text-secondary: #b8b8b8;
+  --text-muted: #8f8f8f;
+  --text-placeholder: #7a7a7a;
+  --border: #2f2d35;
+  --action-bg: #f2f2f2;
+  --action-fg: #111111;
+  --accent-purple: #b58de0;
+  --accent-yellow: #d9b35a;
+  --accent-blue: #8fb0e6;
+  --accent-green: #8cc584;
+  --danger: #f97066;
+  --switch-track: #2f2d35;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-placeholder: var(--text-placeholder);
+  --color-line: var(--border);
+  --color-action: var(--action-bg);
+  --color-action-fg: var(--action-fg);
+  --color-purple: var(--accent-purple);
+  --color-yellow: var(--accent-yellow);
+  --color-blue: var(--accent-blue);
+  --color-green: var(--accent-green);
+  --color-danger: var(--danger);
+  --color-track: var(--switch-track);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
